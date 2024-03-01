@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokenized Loyalty Program</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎁 Tokenized Loyalty Program</h1>
+            <p class="subtitle">Earn tokens for your engagement and learning progress</p>
+        </header>
+
+        <div class="wallet-section">
+            <h2>Wallet Connection</h2>
+            <div id="wallet-status" class="wallet-status">
+                <p>Not connected</p>
+            </div>
+            <button id="connect-wallet-btn" class="btn btn-primary">Connect HashPack Wallet</button>
+            <div id="wallet-info" class="wallet-info hidden">
+                <p><strong>Account ID:</strong> <span id="account-id"></span></p>
+                <p><strong>Balance:</strong> <span id="hbar-balance">0</span> ℏ</p>
+            </div>
+        </div>
+
+        <div class="token-section">
+            <h2>Loyalty Token</h2>
+            <div id="token-status" class="token-status">
+                <p>Token not created yet</p>
+            </div>
+            <div class="token-actions">
+                <button id="create-token-btn" class="btn btn-secondary" disabled>Create Loyalty Token</button>
+                <button id="check-token-btn" class="btn btn-secondary" disabled>Check Token Balance</button>
+            </div>
+            <div id="token-info" class="token-info hidden">
+                <p><strong>Token ID:</strong> <span id="token-id"></span></p>
+                <p><strong>Token Name:</strong> <span id="token-name"></span></p>
+                <p><strong>Token Symbol:</strong> <span id="token-symbol"></span></p>
+                <p><strong>Your Balance:</strong> <span id="token-balance">0</span> <span id="token-symbol-display"></span></p>
+            </div>
+        </div>
+
+        <div class="earn-section">
+            <h2>Earn Tokens</h2>
+            <div class="earn-actions">
+                <div class="action-card">
+                    <h3>📅 Mark Attendance</h3>
+                    <p>Earn 10 tokens for attending today</p>
+                    <button id="earn-attendance-btn" class="btn btn-success" disabled>Mark Attendance</button>
+                </div>
+                <div class="action-card">
+                    <h3>📚 Complete Learning Module</h3>
+                    <p>Earn 50 tokens for completing a module</p>
+                    <button id="earn-learning-btn" class="btn btn-success" disabled>Complete Module</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="transfer-section">
+            <h2>Transfer Tokens</h2>
+            <div class="transfer-form">
+                <label for="recipient-account">Recipient Account ID:</label>
+                <input type="text" id="recipient-account" placeholder="0.0.123456" disabled>
+                <label for="transfer-amount">Amount:</label>
+                <input type="number" id="transfer-amount" placeholder="100" min="1" disabled>
+                <button id="transfer-btn" class="btn btn-primary" disabled>Transfer Tokens</button>
+            </div>
+        </div>
+
+        <div id="message-area" class="message-area"></div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
+
